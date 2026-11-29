@@ -1022,15 +1022,13 @@ static void sub_080DD62C(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 0x40, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x33B, 0, !effectObject->sprite.palId);
         kracko2 = effectObject->parent;
-        if (kracko2)
+        if (kracko2 && kracko2->obj.base.header.kind && kracko2->obj.base.flags & 0x1000)
         {
-            if (kracko2->obj.base.header.kind && kracko2->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                kracko2 = NULL;
-            }
-            if (!kracko2)
-                goto label;
+            effectObject->parent = NULL;
+            kracko2 = NULL;
+        }
+        if (kracko2 != NULL)
+        {
             if (Macro_0810B1F4(&kracko2->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1039,7 +1037,6 @@ static void sub_080DD62C(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         switch (kracko->obj.unk83)
@@ -1096,15 +1093,13 @@ static void sub_080DD9B4(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 9, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x339, 0, !effectObject->sprite.palId);
         kracko2 = effectObject->parent;
-        if (kracko2)
+        if (kracko2 && kracko2->obj.base.header.kind && kracko2->obj.base.flags & 0x1000)
         {
-            if (kracko2->obj.base.header.kind && kracko2->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                kracko2 = NULL;
-            }
-            if (!kracko2)
-                goto label;
+            effectObject->parent = NULL;
+            kracko2 = NULL;
+        }
+        if (kracko2 != NULL)
+        {
             if (Macro_0810B1F4(&kracko2->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1113,7 +1108,6 @@ static void sub_080DD9B4(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -1165,15 +1159,13 @@ static void sub_080DDD60(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 9, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x339, 0, !effectObject->sprite.palId);
         objBase = effectObject->parent;
-        if (objBase)
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000)
         {
-            if (objBase->header.kind && objBase->flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase)
-                goto label;
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL)
+        {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1182,7 +1174,6 @@ static void sub_080DDD60(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         if (effectObject->flags & 2)

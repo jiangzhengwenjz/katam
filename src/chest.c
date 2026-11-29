@@ -268,21 +268,17 @@ static void sub_0800B7A4(void) {
         return;
     }
     parent = popup->effectObject.parent;
-    if (parent) {
-        if (parent->obj.base.header.kind && parent->obj.base.flags & 0x1000) {
-            popup->effectObject.parent = NULL;
-            parent = NULL;
-        }
-        if (!parent) {
-            goto _0800B870;
-        }
+    if (parent && parent->obj.base.header.kind && parent->obj.base.flags & 0x1000) {
+        popup->effectObject.parent = NULL;
+        parent = NULL;
+    }
+    if (parent != NULL) {
         if (Macro_0810B1F4(&parent->obj.base) && !(popup->effectObject.flags & 0x2000)) {
             EffectObjectDisplaySprite(&popup->effectObject);
             return;
         }
     }
     else {
-    _0800B870:
         KirbySomething(&popup->effectObject);
     }
     Macro_0809E55C(&popup->effectObject);

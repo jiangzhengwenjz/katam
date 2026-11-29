@@ -156,8 +156,9 @@ static void sub_0800E27C(void)
                         var->unk12C = 0;
                         var->unk128 = !var->unk128;
                         sp0C->unk1B = 0xFF;
+                        // TODO(match): This unused assignment restores the original spill-slot order.
+                        sp08 = &var->unkA0[var->unk128];
                         PlaySfx(&var->objBase, SE_BLOCK_BREAK);
-                        ++sp08; --sp08; // fix stack
                     }
                     else
                         ++var->unk12C;

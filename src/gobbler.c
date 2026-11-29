@@ -1430,15 +1430,13 @@ static void sub_080E5F20(void)
         effectObject->objBase54 = gobbler2->obj.base.objBase54;
         effectObject->objBase55 = gobbler2->obj.base.objBase55;
         gobbler = effectObject->parent;
-        if (gobbler)
+        if (gobbler && gobbler->obj.base.header.kind && gobbler->obj.base.flags & 0x1000)
         {
-            if (gobbler->obj.base.header.kind && gobbler->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                gobbler = NULL;
-            }
-            if (!gobbler)
-                goto label;
+            effectObject->parent = NULL;
+            gobbler = NULL;
+        }
+        if (gobbler != NULL)
+        {
             if (Macro_0810B1F4(&gobbler->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1447,7 +1445,6 @@ static void sub_080E5F20(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -1497,15 +1494,13 @@ static void sub_080E6320(void)
     else
     {
         gobbler = effectObject->parent;
-        if (gobbler)
+        if (gobbler && gobbler->obj.base.header.kind && gobbler->obj.base.flags & 0x1000)
         {
-            if (gobbler->obj.base.header.kind && gobbler->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                gobbler = NULL;
-            }
-            if (!gobbler)
-                goto label;
+            effectObject->parent = NULL;
+            gobbler = NULL;
+        }
+        if (gobbler != NULL)
+        {
             if (Macro_0810B1F4(&gobbler->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1514,7 +1509,6 @@ static void sub_080E6320(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;

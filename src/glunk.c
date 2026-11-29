@@ -163,15 +163,13 @@ static void sub_080AF330(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 6, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x327, 0, !effectObject->sprite.palId);
         glunk = effectObject->parent;
-        if (glunk)
+        if (glunk && glunk->base.header.kind && glunk->base.flags & 0x1000)
         {
-            if (glunk->base.header.kind && glunk->base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                glunk = NULL;
-            }
-            if (!glunk)
-                goto _080AF4F4;
+            effectObject->parent = NULL;
+            glunk = NULL;
+        }
+        if (glunk != NULL)
+        {
             if (Macro_0810B1F4(&glunk->base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -180,7 +178,6 @@ static void sub_080AF330(void)
         }
         else
         {
-        _080AF4F4:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);

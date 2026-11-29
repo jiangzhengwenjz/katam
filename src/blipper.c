@@ -994,15 +994,13 @@ static void sub_080A6E44(void)
         Macro_081050E8(effectObject, &effectObject->sprite, 0x327, 0, !effectObject->sprite.palId);
         Macro_0809E55C(effectObject);
         blipper = effectObject->parent;
-        if (blipper)
+        if (blipper && blipper->base.header.kind && blipper->base.flags & 0x1000)
         {
-            if (blipper->base.header.kind && blipper->base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                blipper = NULL;
-            }
-            if (!blipper)
-                goto label;
+            effectObject->parent = NULL;
+            blipper = NULL;
+        }
+        if (blipper != NULL)
+        {
             if (Macro_0810B1F4(&blipper->base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -1011,7 +1009,6 @@ static void sub_080A6E44(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         effectObject->unk3E -= 0x80;

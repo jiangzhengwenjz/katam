@@ -3909,15 +3909,13 @@ static void sub_080F3A98(void)
         Macro_081050E8(effectObject, &effectObject->sprite, 0x33C, 0, !effectObject->sprite.palId);
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, effectObject->unk8, &effectObject->sprite);
         obj_2 = effectObject->parent;
-        if (obj_2)
+        if (obj_2 && obj_2->base.header.kind && obj_2->base.flags & 0x1000)
         {
-            if (obj_2->base.header.kind && obj_2->base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                obj_2 = NULL;
-            }
-            if (!obj_2)
-                goto _080F3C78;
+            effectObject->parent = NULL;
+            obj_2 = NULL;
+        }
+        if (obj_2 != NULL)
+        {
             if (Macro_0810B1F4(&obj_2->base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -3926,7 +3924,6 @@ static void sub_080F3A98(void)
         }
         else
         {
-        _080F3C78:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -3983,15 +3980,13 @@ static void sub_080F3E40(void)
         Macro_081050E8(effectObject, &effectObject->sprite, 0x33C, 0, !effectObject->sprite.palId);
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 9, &effectObject->sprite);
         mt = effectObject->parent;
-        if (mt)
+        if (mt && mt->obj.base.header.kind && mt->obj.base.flags & 0x1000)
         {
-            if (mt->obj.base.header.kind && mt->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                mt = NULL;
-            }
-            if (!mt)
-                goto _080F4020;
+            effectObject->parent = NULL;
+            mt = NULL;
+        }
+        if (mt != NULL)
+        {
             if (Macro_0810B1F4(&mt->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -4000,7 +3995,6 @@ static void sub_080F3E40(void)
         }
         else
         {
-        _080F4020:
             KirbySomething(effectObject);
         }
         if (!effectObject->unk4)

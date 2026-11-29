@@ -940,15 +940,13 @@ static void sub_080CB02C(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 8, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x2E7, 0, !effectObject->sprite.palId);
         batafire2 = effectObject->parent;
-        if (batafire2)
+        if (batafire2 && batafire2->base.header.kind && batafire2->base.flags & 0x1000)
         {
-            if (batafire2->base.header.kind && batafire2->base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                batafire2 = NULL;
-            }
-            if (!batafire2)
-                goto label;
+            effectObject->parent = NULL;
+            batafire2 = NULL;
+        }
+        if (batafire2 != NULL)
+        {
             if (Macro_0810B1F4(&batafire2->base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -957,7 +955,6 @@ static void sub_080CB02C(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
