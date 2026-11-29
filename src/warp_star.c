@@ -2420,15 +2420,13 @@ static void sub_0800D450(void)
     {
         struct StarShared *ss = effectObject->parent;
 
-        if (ss)
+        if (ss && ss->obj.base.header.kind && ss->obj.base.flags & 0x1000)
         {
-            if (ss->obj.base.header.kind && ss->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                ss = NULL;
-            }
-            if (!ss)
-                goto label;
+            effectObject->parent = NULL;
+            ss = NULL;
+        }
+        if (ss != NULL)
+        {
             if (Macro_0810B1F4(&ss->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -2437,7 +2435,6 @@ static void sub_0800D450(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -2556,15 +2553,13 @@ static void sub_0800DAD8(void)
     {
         struct GoalStar *gs = var->effectObject.parent;
 
-        if (gs)
+        if (gs && gs->unk0.obj.base.header.kind && gs->unk0.obj.base.flags & 0x1000)
         {
-            if (gs->unk0.obj.base.header.kind && gs->unk0.obj.base.flags & 0x1000)
-            {
-                var->effectObject.parent = NULL;
-                gs = NULL;
-            }
-            if (!gs)
-                goto label;
+            var->effectObject.parent = NULL;
+            gs = NULL;
+        }
+        if (gs != NULL)
+        {
             if (Macro_0810B1F4(&gs->unk0.obj.base) && !(var->effectObject.flags & 0x2000))
             {
                 EffectObjectDisplaySprite(&var->effectObject);
@@ -2573,7 +2568,6 @@ static void sub_0800DAD8(void)
         }
         else
         {
-        label:
             KirbySomething(&var->effectObject);
         }
         Macro_0809E55C(&var->effectObject);

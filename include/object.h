@@ -196,17 +196,12 @@
 
 #define Macro_0809E55C(effectObject /* objBase */) ({ \
     bool32 _flag = TRUE; \
-    u8 _i = gNumKirbys; \
+    u8 _i; \
  \
-    if (gNumKirbys) { \
-        while (1) { \
-            if (gCurLevelInfo[_i - 1].currentRoom == (effectObject)->roomId && !(gUnk_02026D50[gCurLevelInfo[_i - 1].unk65E] & 8)) { \
-                _flag = FALSE; \
-                break; \
-            } \
-            if (!--_i) { \
-                break; \
-            } \
+    for (_i = gNumKirbys; _i > 0; _i--) { \
+        if (gCurLevelInfo[_i - 1].currentRoom == (effectObject)->roomId && !(gUnk_02026D50[gCurLevelInfo[_i - 1].unk65E] & 8)) { \
+            _flag = FALSE; \
+            break; \
         } \
     } \
     if (_flag) { \

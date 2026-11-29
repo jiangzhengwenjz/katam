@@ -381,15 +381,13 @@ static void sub_080BB568(void) {
     else
     {
         r1 = obj->parent;
-        if (r1)
+        if (r1 && r1->base.header.kind && r1->base.flags & 0x1000)
         {
-            if (r1->base.header.kind && r1->base.flags & 0x1000)
-            {
-                obj->parent = NULL;
-                r1 = NULL;
-            }
-            if (!r1)
-                goto _08117E38;
+            obj->parent = NULL;
+            r1 = NULL;
+        }
+        if (r1 != NULL)
+        {
             if (Macro_0810B1F4(&r1->base) && !(obj->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(obj);
@@ -398,7 +396,6 @@ static void sub_080BB568(void) {
         }
         else
         {
-        _08117E38:
             KirbySomething(obj);
         }
         Macro_0809E55C(obj);
@@ -461,15 +458,13 @@ static void sub_080BB8FC(void) {
     else
     {
         r1 = obj->parent;
-        if (r1)
+        if (r1 && r1->base.header.kind && r1->base.flags & 0x1000)
         {
-            if (r1->base.header.kind && r1->base.flags & 0x1000)
-            {
-                obj->parent = NULL;
-                r1 = NULL;
-            }
-            if (!r1)
-                goto _08117E38;
+            obj->parent = NULL;
+            r1 = NULL;
+        }
+        if (r1 != NULL)
+        {
             if (Macro_0810B1F4(&r1->base) && !(obj->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(obj);
@@ -478,7 +473,6 @@ static void sub_080BB8FC(void) {
         }
         else
         {
-        _08117E38:
             KirbySomething(obj);
         }
         Macro_0809E55C(obj);

@@ -1070,26 +1070,23 @@ static void sub_080ECF6C(void)
     else
     {
         moley = effectObject->parent;
-        if (moley)
+        if (moley && moley->obj.base.header.kind && moley->obj.base.flags & 0x1000)
+        {
+            effectObject->parent = NULL;
+            moley = NULL;
+        }
+        if (moley != NULL)
         {
             do {
-                if (moley->obj.base.header.kind && moley->obj.base.flags & 0x1000)
-                {
-                    effectObject->parent = NULL;
-                    moley = NULL;
-                }
-                if (!moley)
-                    goto _080ECFF4;
                 if (Macro_0810B1F4(&moley->obj.base) && !(effectObject->flags & 0x2000))
                 {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
-            } while (0); // never required elsewhere
+            } while (0); // TODO(match): Removing this single-iteration loop shortens the function by four bytes.
         }
         else
         {
-        _080ECFF4:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;

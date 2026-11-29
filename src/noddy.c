@@ -135,20 +135,17 @@ static void sub_080C25CC(void) {
     else
         Macro_081050E8(r5, &r5->sprite, 0x322, 0, !r5->sprite.palId);
     r3 = r5->parent;
-    if (r3) {
-        if (r3->base.header.kind && r3->base.flags & 0x1000) {
-            r5->parent = NULL;
-            r3 = NULL;
-        }
-        if (!r3)
-            goto _080C27E4;
+    if (r3 && r3->base.header.kind && r3->base.flags & 0x1000) {
+        r5->parent = NULL;
+        r3 = NULL;
+    }
+    if (r3 != NULL) {
         if (Macro_0810B1F4(&r3->base) && !(r5->flags & 0x2000)) {
             EffectObjectDisplaySprite(r5);
             return;
         }
     }
     else {
-    _080C27E4:
         KirbySomething(r5);
     }
     Macro_0809E55C(r5);

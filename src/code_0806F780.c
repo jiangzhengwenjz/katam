@@ -973,20 +973,16 @@ static void sub_08070164(struct Unk_0806FDF4_0 *a1) {
     u16 v2 = 0, v3 = 0;
     bool32 v4 = FALSE;
     bool32 flag = TRUE;
-    u8 i = gNumKirbys;
+    u8 i;
 
-    if (gNumKirbys) {
-        while (1) {
-            if (gCurLevelInfo[i - 1].currentRoom == a1->roomId) {
-                if (gUnk_03000510.unk4 & ((1 << (i - 1)) | 0x10))
-                    v4 = TRUE;
-                if (!(gUnk_02026D50[gCurLevelInfo[i - 1].unk65E] & 8)) {
-                    flag = FALSE;
-                    break;
-                }
-            }
-            if (!--i)
+    for (i = gNumKirbys; i > 0; i--) {
+        if (gCurLevelInfo[i - 1].currentRoom == a1->roomId) {
+            if (gUnk_03000510.unk4 & ((1 << (i - 1)) | 0x10))
+                v4 = TRUE;
+            if (!(gUnk_02026D50[gCurLevelInfo[i - 1].unk65E] & 8)) {
+                flag = FALSE;
                 break;
+            }
         }
     }
     if (flag) {
@@ -10147,18 +10143,16 @@ static void sub_08088C0C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08088D38;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08088D38:
             KirbySomething(effectObject);
         }
         if (!(abs(kirby->base.x - effectObject->x) & 0xFFFFF000)) {
@@ -10229,18 +10223,16 @@ static void sub_08089050(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080890E4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080890E4:
             KirbySomething(effectObject);
         }
         if ((kirby->animationIndex < 0x1A || kirby->animationIndex > 0x1B) && kirby->animationIndex != 0x6A && kirby->animationIndex != 0x6B && kirby->animationIndex != 0x1C) {
@@ -10312,18 +10304,16 @@ static void sub_08089350(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080893E4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080893E4:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10377,18 +10367,16 @@ static void sub_08089618(void) {
         TaskDestroy(gCurTask);
     else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _080896AC;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080896AC:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10454,18 +10442,16 @@ static void sub_0808994C(void) {
         TaskDestroy(gCurTask);
     else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _080899E0;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080899E0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10518,18 +10504,16 @@ static void sub_08089BCC(void) {
         TaskDestroy(gCurTask);
     else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _08089C60;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08089C60:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10584,19 +10568,16 @@ static void sub_08089E50(void) {
         TaskDestroy(gCurTask);
     else {
         kirby = effectObject->parent;
-        ++kirby; --kirby; // swap registers
-        if (kirby) {
-            if (kirby->base.header.kind && kirby->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby = NULL;
-            }
-            if (!kirby) goto _08089EE8;
+        if (kirby && kirby->base.header.kind && kirby->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby = NULL;
+        }
+        if (kirby != NULL) {
             if (Macro_0810B1F4(&kirby->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08089EE8:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10636,18 +10617,22 @@ static void sub_08089E50(void) {
                 effectObject->unk3E += 0x20;
             break;
         case 1:
-            if (effectObject->flags & 1)
+            if (effectObject->flags & 1) {
                 effectObject->unk3C -= 0x10;
-            else
+                effectObject->unk3E += 0x20;
+            } else {
                 effectObject->unk3C += 0x10;
-            effectObject->unk3E += 0x20;
+                effectObject->unk3E += 0x20;
+            }
             break;
         case 2:
-            if (effectObject->flags & 1)
+            if (effectObject->flags & 1) {
                 effectObject->unk3C -= 0x18;
-            else
+                effectObject->unk3E += 0x20;
+            } else {
                 effectObject->unk3C += 0x18;
-            effectObject->unk3E += 0x20;
+                effectObject->unk3E += 0x20;
+            }
             break;
         }
         if (effectObject->flags & 2 && kirby2->animationIndex != 0xD)
@@ -10694,18 +10679,16 @@ static void sub_0808A208(void) {
         TaskDestroy(gCurTask);
     else {
         objBase = effectObject->parent; // UB: parent is actually struct EffectObject *
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808A2A0;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808A2A0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -10928,12 +10911,11 @@ static void sub_0808AF48(void) {
             effectObject->objBase54 = 0;
         }
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808B0E8;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 effectObject->objBase54 = numTiles;
@@ -10943,7 +10925,6 @@ static void sub_0808AF48(void) {
             struct EffectObject *obj;
             u8 r3;
 
-        _0808B0E8:
             obj = effectObject;
             r3 = 0;
             if (gKirbys[0].base.roomId != effectObject->roomId) {
@@ -11026,12 +11007,11 @@ static void sub_0808B360(void) {
             effectObject->objBase54 = 0;
         }
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808B4E0;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 effectObject->objBase54 = numTiles;
@@ -11041,7 +11021,6 @@ static void sub_0808B360(void) {
             struct EffectObject *obj;
             u8 r3;
 
-        _0808B4E0:
             obj = effectObject;
             r3 = 0;
             if (gKirbys[0].base.roomId != effectObject->roomId) {
@@ -11127,12 +11106,11 @@ static void sub_0808B754(void) {
             effectObject->objBase54 = 0;
         }
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808B900;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 effectObject->objBase54 = numTiles;
@@ -11142,7 +11120,6 @@ static void sub_0808B754(void) {
             struct EffectObject *obj;
             u8 r3;
 
-        _0808B900:
             obj = effectObject;
             r3 = 0;
             if (gKirbys[0].base.roomId != effectObject->roomId) {
@@ -11234,12 +11211,11 @@ static void sub_0808BB98(void) {
             effectObject->objBase54 = 0;
         }
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808BD44;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 effectObject->objBase54 = numTiles;
@@ -11249,7 +11225,6 @@ static void sub_0808BB98(void) {
             struct EffectObject *obj;
             u8 r3;
 
-        _0808BD44:
             obj = effectObject;
             r3 = 0;
             if (gKirbys[0].base.roomId != effectObject->roomId) {
@@ -11383,12 +11358,11 @@ static void sub_0808C538(void) {
         TaskDestroy(gCurTask);
     else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0808C5CC;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
@@ -11397,7 +11371,6 @@ static void sub_0808C538(void) {
             struct EffectObject *obj;
             u8 r3;
 
-        _0808C5CC:
             obj = effectObject;
             r3 = 0;
             if (gKirbys[0].base.roomId != effectObject->roomId) {
@@ -11462,18 +11435,16 @@ static void sub_0808C828(void) {
         TaskDestroy(gCurTask);
     else {
         kirby = effectObject->parent;
-        if (kirby) {
-            if (kirby->base.header.kind && kirby->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby = NULL;
-            }
-            if (!kirby) goto _0808C8B8;
+        if (kirby && kirby->base.header.kind && kirby->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby = NULL;
+        }
+        if (kirby != NULL) {
             if (Macro_0810B1F4(&kirby->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808C8B8:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -11554,18 +11525,16 @@ static void sub_0808CC78(void) {
     else {
         if (kirby) { ++kirby; --kirby; } // dead code optimized out?
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808CD10;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808CD10:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -11677,18 +11646,16 @@ static void sub_0808D100(void) {
         if (sub_0805BEC4(kirby))
             return;
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808D21C;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808D21C:
             KirbySomething(effectObject);
         }
         if (effectObject->unk4) {
@@ -11852,18 +11819,16 @@ static void sub_0808D728(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808D7C4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808D7C4:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -11923,18 +11888,16 @@ static void sub_0808DAC8(void) {
         TaskDestroy(gCurTask);
     else {
         kirby = effectObject->parent;
-        if (kirby) {
-            if (kirby->base.header.kind && kirby->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby = NULL;
-            }
-            if (!kirby) goto _0808DB5C;
+        if (kirby && kirby->base.header.kind && kirby->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby = NULL;
+        }
+        if (kirby != NULL) {
             if (Macro_0810B1F4(&kirby->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808DB5C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -11980,18 +11943,16 @@ static void sub_0808DDD0(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808DE6C;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808DE6C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12042,18 +12003,16 @@ static void sub_0808E11C(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808E1B0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808E1B0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12101,18 +12060,16 @@ static void sub_0808E404(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808E4A0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808E4A0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12162,18 +12119,16 @@ static void sub_0808E7A4(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808E840;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808E840:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12223,18 +12178,16 @@ static void sub_0808EB08(void) {
         effectObject->flags |= 0x1000;
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808EB9C;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808EB9C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12294,18 +12247,16 @@ static void sub_0808EEF4(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = kirby;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808EF88;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808EF88:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -12359,18 +12310,16 @@ static void sub_0808F1C8(void) {
         else {
             if (!Macro_08091C7C(effectObject)) {
                 kirby2 = effectObject->parent;
-                if (kirby2) {
-                    if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                        effectObject->parent = NULL;
-                        kirby2 = NULL;
-                    }
-                    if (!kirby2) goto _0808F318;
+                if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                    effectObject->parent = NULL;
+                    kirby2 = NULL;
+                }
+                if (kirby2 != NULL) {
                     if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                         EffectObjectDisplaySprite(effectObject);
                         return;
                     }
                 } else {
-                _0808F318:
                     KirbySomething(effectObject);
                 }
                 effectObject->flags |= 4;
@@ -12513,18 +12462,16 @@ static void sub_0808FC1C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0808FD34;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0808FD34:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -12585,18 +12532,16 @@ static void sub_0808FF8C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080900A4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080900A4:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -12660,18 +12605,16 @@ static void sub_0809030C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08090424;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08090424:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -12737,18 +12680,16 @@ static void sub_08090698(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080907B0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080907B0:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -12828,18 +12769,16 @@ static void sub_08090968(void) {
             }
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08090A8C;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08090A8C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12915,18 +12854,16 @@ static void sub_08090CB8(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08090E20;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08090E20:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -12990,18 +12927,16 @@ static void sub_0809104C(void) {
         }
         if (!Macro_08091C7C(effectObject)) {
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _0809119C;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _0809119C:
                 KirbySomething(effectObject);
             }
             if (kirby->ability != KIRBY_ABILITY_WHEEL) {
@@ -13074,18 +13009,16 @@ static void sub_08091438(void) {
                 return;
             }
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _08091580;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _08091580:
                 KirbySomething(effectObject);
             }
             if (effectObject->header.unk1 == 7) {
@@ -13128,18 +13061,16 @@ static void sub_08091714(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080917B4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080917B4:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -13186,18 +13117,16 @@ static void sub_08091990(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08091A30;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08091A30:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -13259,18 +13188,16 @@ static void sub_08091C7C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08091DCC;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08091DCC:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -13341,18 +13268,16 @@ static void sub_080920A0(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080921F0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080921F0:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -13469,18 +13394,16 @@ static void sub_08092748(void) {
             effectObject->flags |= 0x1000;
         else {
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _0809289C;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _0809289C:
                 KirbySomething(effectObject);
             }
             if (effectObject->header.unk1 > 5) {
@@ -13597,18 +13520,16 @@ static void sub_08092D50(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08092DF0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08092DF0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -13691,18 +13612,16 @@ static void sub_08093044(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _0809319C;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0809319C:
             KirbySomething(effectObject);
         }
         if (!(kirby->base.unk58 & 2) || ++effectObject->unk4 > 4) {
@@ -13771,18 +13690,16 @@ static void sub_08093468(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080934FC;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080934FC:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -13831,18 +13748,16 @@ static void sub_080936F4(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08093794;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08093794:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -13939,18 +13854,16 @@ static void sub_08093A4C(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08093BA4;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08093BA4:
             KirbySomething(effectObject);
         }
         if (effectObject->flags & 1)
@@ -13990,18 +13903,16 @@ static void sub_08093D10(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08093DA0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08093DA0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14051,18 +13962,16 @@ static void sub_08093F90(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08094024;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08094024:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14124,18 +14033,16 @@ static void sub_080941F0(void) {
             effectObject->flags |= 0x1000;
         } else {
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _080943D8;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _080943D8:
                 KirbySomething(effectObject);
             }
             effectObject->flags |= 4;
@@ -14180,18 +14087,16 @@ static void sub_08094540(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _080945E0;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080945E0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14252,18 +14157,16 @@ static void sub_080949C8(void) {
         TaskDestroy(gCurTask);
     else {
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08094A6C;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08094A6C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14315,18 +14218,16 @@ static void sub_08094D30(void) {
         TaskDestroy(gCurTask);
     else {
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08094DD0;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08094DD0:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14367,18 +14268,16 @@ static void sub_08094F7C(void) {
         TaskDestroy(gCurTask);
     else {
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _0809501C;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0809501C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14430,18 +14329,16 @@ static void sub_080951E4(void) {
             return;
         }
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08095324;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08095324:
             KirbySomething(effectObject);
         }
         if (!(effectObject->unk4 & 3)) {
@@ -14491,18 +14388,16 @@ static void sub_08095468(void) {
         }
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 0x10, &effectObject->sprite);
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08095680;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08095680:
             KirbySomething(effectObject);
         }
         if (!(effectObject->unk4 & 3))
@@ -14545,18 +14440,16 @@ static void sub_080957F4(void) {
                 return;
             }
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _0809593C;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _0809593C:
                 KirbySomething(effectObject);
             }
             if (kirby->animationIndex != 0x67 && kirby->animationIndex != 0x68 && kirby->animationIndex != 0x69
@@ -14781,18 +14674,16 @@ static void sub_0809656C(void) {
         TaskDestroy(gCurTask);
     else {
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08096658;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08096658:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -14848,18 +14739,16 @@ static void sub_08096898(void) {
         }
         if (!Macro_08091C7C(effectObject)) {
             kirby2 = effectObject->parent;
-            if (kirby2) {
-                if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                    effectObject->parent = NULL;
-                    kirby2 = NULL;
-                }
-                if (!kirby2) goto _080969D4;
+            if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+                effectObject->parent = NULL;
+                kirby2 = NULL;
+            }
+            if (kirby2 != NULL) {
                 if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                     EffectObjectDisplaySprite(effectObject);
                     return;
                 }
             } else {
-            _080969D4:
                 KirbySomething(effectObject);
             }
             if (effectObject->flags & 2) {
@@ -14932,18 +14821,16 @@ static void sub_08096C28(void) {
             return;
         }
         kirby2 = effectObject->parent;
-        if (kirby2) {
-            if (kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                kirby2 = NULL;
-            }
-            if (!kirby2) goto _08096D50;
+        if (kirby2 && kirby2->base.header.kind && kirby2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            kirby2 = NULL;
+        }
+        if (kirby2 != NULL) {
             if (Macro_0810B1F4(&kirby2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08096D50:
             KirbySomething(effectObject);
         }
         effectObject->flags |= 4;
@@ -15177,18 +15064,16 @@ static void sub_080979E0(void) {
         TaskDestroy(gCurTask);
     else {
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08097A74;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08097A74:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -15233,18 +15118,16 @@ static void sub_08097C74(void) {
         TaskDestroy(gCurTask);
     else {
         obj_2 = effectObject->parent;
-        if (obj_2) {
-            if (obj_2->base.header.kind && obj_2->base.flags & 0x1000) {
-                effectObject->parent = NULL;
-                obj_2 = NULL;
-            }
-            if (!obj_2) goto _08097D10;
+        if (obj_2 && obj_2->base.header.kind && obj_2->base.flags & 0x1000) {
+            effectObject->parent = NULL;
+            obj_2 = NULL;
+        }
+        if (obj_2 != NULL) {
             if (Macro_0810B1F4(&obj_2->base) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08097D10:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -15304,18 +15187,16 @@ static void sub_08097F90(void) {
         TaskDestroy(gCurTask);
     else {
         objBase2 = effectObject->parent;
-        if (objBase2) {
-            if (objBase2->header.kind && objBase2->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase2 = NULL;
-            }
-            if (!objBase2) goto _08098024;
+        if (objBase2 && objBase2->header.kind && objBase2->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase2 = NULL;
+        }
+        if (objBase2 != NULL) {
             if (Macro_0810B1F4(objBase2) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08098024:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -15643,7 +15524,7 @@ void sub_08098E54(struct Kirby *kirby, s8 xOffset, s8 yOffset, s16 xSpeed, s16 y
     if (Macro_0810B1F4(&kirby->base))
         effectObject->flags |= 0x2000;
     effectObject->flags |= 0x4000;
-    EffectObjectInitSprite(effectObject, &effectObject->sprite, 0x6012000, 0x297, 1, 0xC);
+    EffectObjectInitSprite(effectObject, &effectObject->sprite, (uintptr_t)(OBJ_VRAM0 + TILE_OFFSET_4BPP(0x100)), 0x297, 1, 0xC);
 }
 
 static void sub_08098F6C(void) {
@@ -15654,18 +15535,16 @@ static void sub_08098F6C(void) {
         TaskDestroy(gCurTask);
     } else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _08099000;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _08099000:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -15699,7 +15578,7 @@ void sub_08099118(struct Kirby *kirby) {
     effectObject->y -= 0xA000;
     effectObject->x -= 0xA000;
     effectObject->flags |= 0x4000;
-    EffectObjectInitSprite(effectObject, &effectObject->sprite, 0x6012000, 0x29C, 1, 0x1A);
+    EffectObjectInitSprite(effectObject, &effectObject->sprite, (uintptr_t)(OBJ_VRAM0 + TILE_OFFSET_4BPP(0x100)), 0x29C, 1, 0x1A);
     PlaySfx(&kirby->base, SE_08D5B84C);
 }
 
@@ -15728,16 +15607,11 @@ static void sub_0809924C(void) {
     } else {
         KirbySomething(effectObject);
     }
-    i = gNumKirbys;
-    if (i) {
-        while (1) {
-            if (gCurLevelInfo[i - 1].currentRoom == effectObject->roomId
-                && !(gUnk_02026D50[gCurLevelInfo[i - 1].unk65E] & 8)) {
-                flag = FALSE;
-                break;
-            }
-            if (!--i)
-                break;
+    for (i = gNumKirbys; i > 0; i--) {
+        if (gCurLevelInfo[i - 1].currentRoom == effectObject->roomId
+            && !(gUnk_02026D50[gCurLevelInfo[i - 1].unk65E] & 8)) {
+            flag = FALSE;
+            break;
         }
     }
     if (flag)
@@ -15805,7 +15679,7 @@ static void sub_080995AC(struct ThrowAbilityObject *throwObj) {
     if (throwObj->base.yspeed < 0)
         effectObject->unk3E = 0x200;
     effectObject->flags |= 0x4000;
-    EffectObjectInitSprite(effectObject, &effectObject->sprite, 0x6012000, 0x2A4, 0, 0xC);
+    EffectObjectInitSprite(effectObject, &effectObject->sprite, (uintptr_t)(OBJ_VRAM0 + TILE_OFFSET_4BPP(0x100)), 0x2A4, 0, 0xC);
 }
 
 static void sub_08099668(void) {
@@ -15816,18 +15690,16 @@ static void sub_08099668(void) {
         TaskDestroy(gCurTask);
     } else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _080996FC;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _080996FC:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);
@@ -15857,7 +15729,7 @@ static void sub_08099828(struct ThrowAbilityObject *throwObj) {
     effectObject->parent = throwObj;
     effectObject->roomId = throwObj->base.roomId;
     effectObject->flags |= 0x4000;
-    EffectObjectInitSprite(effectObject, &effectObject->sprite, 0x6012000, 0x2A4, 1, 0xC);
+    EffectObjectInitSprite(effectObject, &effectObject->sprite, (uintptr_t)(OBJ_VRAM0 + TILE_OFFSET_4BPP(0x100)), 0x2A4, 1, 0xC);
 }
 
 static void sub_080998B8(void) {
@@ -15868,18 +15740,16 @@ static void sub_080998B8(void) {
         TaskDestroy(gCurTask);
     } else {
         objBase = effectObject->parent;
-        if (objBase) {
-            if (objBase->header.kind && objBase->flags & 0x1000) {
-                effectObject->parent = NULL;
-                objBase = NULL;
-            }
-            if (!objBase) goto _0809994C;
+        if (objBase && objBase->header.kind && objBase->flags & 0x1000) {
+            effectObject->parent = NULL;
+            objBase = NULL;
+        }
+        if (objBase != NULL) {
             if (Macro_0810B1F4(objBase) && !(effectObject->flags & 0x2000)) {
                 EffectObjectDisplaySprite(effectObject);
                 return;
             }
         } else {
-        _0809994C:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);

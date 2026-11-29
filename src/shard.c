@@ -362,15 +362,13 @@ static void sub_0801C194(void)
     else
     {
         shard = effectObject->parent;
-        if (shard)
+        if (shard && shard->obj.base.header.kind && shard->obj.base.flags & 0x1000)
         {
-            if (shard->obj.base.header.kind && shard->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                shard = NULL;
-            }
-            if (!shard)
-                goto label;
+            effectObject->parent = NULL;
+            shard = NULL;
+        }
+        if (shard != NULL)
+        {
             if (Macro_0810B1F4(&shard->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -379,7 +377,6 @@ static void sub_0801C194(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         Macro_0809E55C(effectObject);

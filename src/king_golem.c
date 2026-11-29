@@ -194,15 +194,13 @@ static void sub_080DA768(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 0x1E, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x303, 0, !effectObject->sprite.palId);
         kg3 = effectObject->parent;
-        if (kg3)
+        if (kg3 && kg3->obj.base.header.kind && kg3->obj.base.flags & 0x1000)
         {
-            if (kg3->obj.base.header.kind && kg3->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                kg3 = NULL;
-            }
-            if (!kg3)
-                goto label;
+            effectObject->parent = NULL;
+            kg3 = NULL;
+        }
+        if (kg3 != NULL)
+        {
             if (Macro_0810B1F4(&kg3->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -211,7 +209,6 @@ static void sub_080DA768(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         if (kg1->obj.unk78 == sub_080DB7DC)
@@ -253,15 +250,13 @@ static void sub_080DAB00(void)
         Macro_08107BA8_4(effectObject, &effectObject->sprite, &sprite, 0x1E, &effectObject->sprite);
         Macro_081050E8(effectObject, &effectObject->sprite, 0x303, 0, !effectObject->sprite.palId);
         kg3 = effectObject->parent;
-        if (kg3)
+        if (kg3 && kg3->obj.base.header.kind && kg3->obj.base.flags & 0x1000)
         {
-            if (kg3->obj.base.header.kind && kg3->obj.base.flags & 0x1000)
-            {
-                effectObject->parent = NULL;
-                kg3 = NULL;
-            }
-            if (!kg3)
-                goto label;
+            effectObject->parent = NULL;
+            kg3 = NULL;
+        }
+        if (kg3 != NULL)
+        {
             if (Macro_0810B1F4(&kg3->obj.base) && !(effectObject->flags & 0x2000))
             {
                 EffectObjectDisplaySprite(effectObject);
@@ -270,7 +265,6 @@ static void sub_080DAB00(void)
         }
         else
         {
-        label:
             KirbySomething(effectObject);
         }
         if (effectObject->unk4 == 0x12)
