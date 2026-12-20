@@ -3031,10 +3031,10 @@ static void AreaMapCameraInitPosition(struct AreaMap* areamap) {
 
 static void AreaMapRoomsInit(struct AreaMap* areamap) {
     if (areamap->visibility[areamap->cameraBg2.areaId] == AREAMAP_FOUND_MAP) {
-        RLUnCompVram(gAreaMapRoomsTilemaps + gAreaMapRoomsTilemapOffsets[areamap->cameraBg2.areaId], BG_SCREEN_ADDR(24));
+        RLUnCompVram((const u32 *)(gAreaMapRoomsTilemaps + gAreaMapRoomsTilemapOffsets[areamap->cameraBg2.areaId]), BG_SCREEN_ADDR(24));
     }
     else {
-        RLUnCompVram(gAreaMapRoomsTilemaps + gAreaMapRoomsTilemapOffsets[AREA_TUTORIAL], BG_SCREEN_ADDR(24));
+        RLUnCompVram((const u32 *)(gAreaMapRoomsTilemaps + gAreaMapRoomsTilemapOffsets[AREA_TUTORIAL]), BG_SCREEN_ADDR(24));
     }
 
     if (gMainFlags & MAIN_FLAG_BG_PALETTE_TRANSFORMATION_ENABLE) {
